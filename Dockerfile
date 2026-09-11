@@ -1,4 +1,4 @@
-FROM nvidia/cuda:12.6.3-cudnn-devel-ubuntu24.04
+FROM nvidia/cuda:13.2.1-cudnn-runtime-ubuntu24.04
 
 ENV DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC
 
@@ -44,9 +44,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # -----------------------------------------------------------------------------
-# 2. Build and Install Python 3.12.12
+# 2. Build and Install Python 3.12.14
 # -----------------------------------------------------------------------------
-ARG PY_VER=3.12.12
+ARG PY_VER=3.12.14
 ARG PY_URL=https://www.python.org/ftp/python/${PY_VER}/Python-${PY_VER}.tgz
 
 RUN wget ${PY_URL} && \
