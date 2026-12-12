@@ -1,4 +1,4 @@
-FROM nvidia/cuda:13.2.1-cudnn-runtime-ubuntu24.04
+FROM nvidia/cuda:13.4.3-cudnn-runtime-ubuntu26.04
 
 ENV DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC
 
@@ -44,15 +44,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # -----------------------------------------------------------------------------
-# 2. Build and Install Python 3.12.14
+# 2. Build and Install Python 3.14.11
 # -----------------------------------------------------------------------------
-ARG PY_VER=3.12.14
+ARG PY_VER=3.14.11
 ARG PY_URL=https://www.python.org/ftp/python/${PY_VER}/Python-${PY_VER}.tgz
 
 RUN wget ${PY_URL} && \
     tar -xf Python-${PY_VER}.tgz && \
     cd Python-${PY_VER} && \
-    # --enable-shared: builds libpython3.12.so (required by some ML libs like vLLM/PyTorch)
+    # --enable-shared: builds libpython3.14.so (required by some ML libs like vLLM/PyTorch)
     # --with-ensurepip: installs pip automatically
     ./configure \
         --enable-optimizations \
@@ -68,11 +68,11 @@ RUN wget ${PY_URL} && \
 # -----------------------------------------------------------------------------
 # 3. Configure Global Defaults (No venv, System Python)
 # -----------------------------------------------------------------------------
-# Point system 'python' and 'pip' to our new 3.12 install
-RUN update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.12 1 && \
-    update-alternatives --install /usr/bin/python  python  /usr/local/bin/python3.12 1 && \
-    update-alternatives --install /usr/bin/pip3    pip3    /usr/local/bin/pip3.12    1 && \
-    update-alternatives --install /usr/bin/pip     pip     /usr/local/bin/pip3.12    1
+# Point system 'python' and 'pip' to our new 3.14 install
+RUN update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.14 1 && \
+    update-alternatives --install /usr/bin/python  python  /usr/local/bin/python3.14 1 && \
+    update-alternatives --install /usr/bin/pip3    pip3    /usr/local/bin/pip3.14    1 && \
+    update-alternatives --install /usr/bin/pip     pip     /usr/local/bin/pip3.14    1
 
 # Upgrade the global pip to the latest version
 RUN python -m pip install --upgrade pip setuptools wheel
